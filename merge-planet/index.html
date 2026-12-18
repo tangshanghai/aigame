@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#05061a">
+  <meta name="description" content="Merge Planet: a physics-based drop-and-merge arcade puzzle. Chain combos, collect all 11 planets, and trigger a supernova.">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Merge Planet">
+  <title>Merge Planet · Cosmic Drop Puzzle</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="vendor/matter.min.js" defer></script>
+  <script src="js/huhu.js" defer></script>
+  <script src="js/config.js" defer></script>
+  <script src="js/planets.js" defer></script>
+  <script src="js/audio.js" defer></script>
+  <script src="js/ads.js" defer></script>
+  <script src="js/game.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <div class="app" id="app">
+    <canvas class="space" id="spaceCanvas" aria-hidden="true"></canvas>
+
+    <!-- Painted cosmic backdrop -->
+    <div class="cosmos" aria-hidden="true">
+      <span class="cosmos-sun"></span>
+      <span class="cosmos-orbit orbit-a"></span>
+      <span class="cosmos-orbit orbit-b"></span>
+      <span class="cosmos-planet"></span>
+      <span class="cosmos-moon"></span>
+      <span class="cosmos-vignette"></span>
+    </div>
+
+    <main class="shell" id="shell" aria-label="Merge Planet">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 48 48" role="presentation">
+              <defs>
+                <linearGradient id="brandPlanet" x1="10" y1="8" x2="37" y2="40" gradientUnits="userSpaceOnUse">
+                  <stop offset="0" stop-color="#fff3c4"/>
+                  <stop offset="0.45" stop-color="#ffa66a"/>
+                  <stop offset="1" stop-color="#7c6bff"/>
+                </linearGradient>
+                <linearGradient id="brandRing" x1="3" y1="30" x2="45" y2="17" gradientUnits="userSpaceOnUse">
+                  <stop offset="0" stop-color="#8fe0ff" stop-opacity="0"/>
+                  <stop offset="0.5" stop-color="#bfefff"/>
+                  <stop offset="1" stop-color="#a99bff" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+              <circle cx="24" cy="24" r="12.5" fill="url(#brandPlanet)"/>
+              <ellipse cx="24" cy="24" rx="21" ry="7" fill="none" stroke="url(#brandRing)" stroke-width="2.4" transform="rotate(-24 24 24)"/>
+              <circle cx="19.5" cy="19" r="3.4" fill="#ffffff" opacity="0.5"/>
+            </svg>
+          </span>
+          <div class="brand-copy">
+            <h1>Merge Planet</h1>
+            <p>Cosmic Drop Puzzle</p>
+          </div>
+        </div>
+        <div class="top-actions">
+          <button class="icon-btn" id="soundBtn" type="button" aria-label="Mute sound" aria-pressed="false" title="Mute sound">
+            <svg class="icon-sound-on" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 9.5v5h3.2l4.3 3.6V5.9L7.2 9.5H4Z" fill="currentColor"/>
+              <path d="M15 8.4a5 5 0 0 1 0 7.2M17.8 5.6a9 9 0 0 1 0 12.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+            </svg>
+            <svg class="icon-sound-off" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 9.5v5h3.2l4.3 3.6V5.9L7.2 9.5H4Z" fill="currentColor"/>
+              <path d="m15.2 9.4 4.8 5.2m0-5.2-4.8 5.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </button>
+          <button class="icon-btn" id="pauseBtn" type="button" aria-label="Pause game" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="6.5" y="5" width="3.7" height="14" rx="1.2" fill="currentColor"/>
+              <rect x="13.8" y="5" width="3.7" height="14" rx="1.2" fill="currentColor"/>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <section class="hud" aria-label="Score and next planet">
+        <div class="hud-frame">
+          <div class="hud-inner">
+            <div class="hud-score">
+              <div class="hud-score-top">
+                <span class="hud-label">Score</span>
+                <span class="best-inline">Best <b id="bestValue">0</b></span>
+              </div>
+              <div class="score-value" id="scoreValue">0</div>
+            </div>
+            <div class="hud-next">
+              <span class="hud-label">Next</span>
+              <div class="next-body">
+                <span class="next-orb"><canvas id="nextCanvas" width="128" height="128" aria-hidden="true"></canvas></span>
+                <span class="next-name" id="nextName">Stardust</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="board-wrap" id="boardWrap">
+        <div class="board-halo" aria-hidden="true"></div>
+        <div class="board-stage" id="boardStage">
+          <canvas id="gameCanvas" width="960" height="1440" tabindex="0" aria-label="Game area: hold and drag to aim, release to drop a planet"></canvas>
+
+          <div class="board-hud" aria-hidden="true">
+            <div class="danger-banner" id="dangerBanner">
+              <span class="danger-icon">!</span>
+              <div class="danger-copy">
+                <span>Overload</span>
+                <div class="danger-track"><i id="dangerFill"></i></div>
+              </div>
+            </div>
+            <div class="combo-badge" id="comboBadge">
+              <span class="combo-label">Combo</span>
+              <strong id="comboValue">×2</strong>
+              <div class="combo-track"><i id="comboFill"></i></div>
+            </div>
+          </div>
+
+          <div class="coach" id="coach" aria-hidden="true">
+            <span class="coach-icon">↔</span>
+            <span id="coachText">Drag to aim · Release to drop</span>
+          </div>
+
+          <div class="discover-toast" id="discoverToast" aria-hidden="true">
+            <span class="discover-ribbon">New Discovery</span>
+            <canvas id="toastCanvas" width="112" height="112"></canvas>
+            <strong id="toastName">Earth</strong>
+          </div>
+        </div>
+      </div>
+
+      <footer class="dex" aria-label="Planet collection">
+        <div class="dex-frame">
+          <div class="dex-inner">
+            <div class="dex-head">
+              <span class="dex-title">Star Map <b id="dexCount">5/11</b></span>
+              <span class="dex-next"><span id="dexNextLabel">Next</span> <b id="targetName">Earth</b></span>
+            </div>
+            <div class="dex-list" id="dexList"></div>
+          </div>
+        </div>
+      </footer>
+
+      <!-- Start screen -->
+      <div class="overlay start-overlay" id="startOverlay" role="dialog" aria-modal="true" aria-labelledby="startTitle">
+        <button class="icon-btn start-sound" id="startSoundBtn" type="button" aria-label="Mute sound" aria-pressed="false" title="Mute sound">
+          <svg class="icon-sound-on" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 9.5v5h3.2l4.3 3.6V5.9L7.2 9.5H4Z" fill="currentColor"/>
+            <path d="M15 8.4a5 5 0 0 1 0 7.2M17.8 5.6a9 9 0 0 1 0 12.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+          </svg>
+          <svg class="icon-sound-off" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 9.5v5h3.2l4.3 3.6V5.9L7.2 9.5H4Z" fill="currentColor"/>
+            <path d="m15.2 9.4 4.8 5.2m0-5.2-4.8 5.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </button>
+        <div class="start-inner">
+          <div class="start-kicker">A Cosmic Drop Puzzle</div>
+          <div class="hero-art" aria-hidden="true">
+            <canvas id="heroCanvas" width="720" height="312"></canvas>
+          </div>
+          <h2 class="hero-title" id="startTitle" aria-label="Merge Planet">
+            <span class="logo-merge">Merge</span>
+            <span class="logo-planet">Planet</span>
+          </h2>
+          <p class="hero-sub">One gentle drop. A whole universe.</p>
+
+          <div class="start-actions">
+            <button class="btn btn-primary btn-hero" id="startBtn" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10-6.5-10-6.5Z" fill="currentColor"/></svg>
+              <span>Play</span>
+            </button>
+            <button class="btn btn-secondary btn-start-help" id="startHelpBtn" type="button">How to Play</button>
+          </div>
+
+          <div class="start-best-row"><span>High Score</span><b id="startBest">0</b></div>
+          <p class="start-note">Collect all 11 planets. Trigger the supernova.</p>
+        </div>
+      </div>
+
+      <!-- How to play -->
+      <div class="overlay modal-overlay" id="helpOverlay" role="dialog" aria-modal="true" aria-labelledby="helpTitle" hidden>
+        <div class="modal help-modal">
+          <button class="modal-close" id="helpCloseBtn" type="button" aria-label="Close how to play">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+          </button>
+          <div class="modal-kicker">Mission Briefing</div>
+          <h2 id="helpTitle">How to Play</h2>
+          <ol class="help-steps">
+            <li>
+              <b>01</b>
+              <div><h3>Aim &amp; Drop</h3><p>Hold and drag left or right inside the chamber, then release to drop the planet.</p></div>
+            </li>
+            <li>
+              <b>02</b>
+              <div><h3>Match &amp; Merge</h3><p>Two planets of the same tier merge into the next tier and score points.</p></div>
+            </li>
+            <li>
+              <b>03</b>
+              <div><h3>Combo Bonus</h3><p>Chain merges within 2.4 seconds to build a combo, up to ×3 score.</p></div>
+            </li>
+            <li>
+              <b>04</b>
+              <div><h3>Watch the Line</h3><p>A planet resting above the overload line for 2 seconds ends the run. Revive once per run.</p></div>
+            </li>
+          </ol>
+          <div class="route">
+            <div class="route-head">
+              <span>Evolution Path</span>
+              <span>Two Galaxies → Supernova</span>
+            </div>
+            <div class="route-list" id="routeList"></div>
+          </div>
+          <button class="btn btn-primary" id="helpGotItBtn" type="button">Got It</button>
+        </div>
+      </div>
+
+      <!-- Pause -->
+      <div class="overlay modal-overlay" id="pauseOverlay" role="dialog" aria-modal="true" aria-labelledby="pauseTitle" hidden>
+        <div class="modal modal-small">
+          <div class="modal-kicker">Gravity Hold</div>
+          <h2 id="pauseTitle">Paused</h2>
+          <p class="modal-desc">The planets will wait for you.</p>
+          <button class="btn btn-primary" id="resumeBtn" type="button">Resume</button>
+          <div class="btn-row">
+            <button class="btn btn-secondary" id="pauseHelpBtn" type="button">How to Play</button>
+            <button class="btn btn-secondary" id="pauseRestartBtn" type="button">Restart</button>
+          </div>
+          <button class="btn btn-ghost pause-home" id="pauseHomeBtn" type="button">Main Menu</button>
+        </div>
+      </div>
+
+      <!-- Game over -->
+      <div class="overlay modal-overlay" id="gameOverOverlay" role="dialog" aria-modal="true" aria-labelledby="gameOverTitle" hidden>
+        <div class="modal result-modal">
+          <div class="hazard-strip" aria-hidden="true"></div>
+          <div class="modal-kicker">Signal Lost</div>
+          <h2 id="gameOverTitle">Planet Overload!</h2>
+          <div class="result-planet">
+            <canvas id="resultCanvas" width="192" height="192" aria-hidden="true"></canvas>
+          </div>
+          <div class="result-stat-label">Final Score</div>
+          <strong class="final-score" id="finalScore">0</strong>
+          <div class="result-stats">
+            <span>Top Planet <b id="finalMax">Stardust</b></span>
+            <span>Merges <b id="finalMerges">0</b></span>
+          </div>
+          <div class="new-record" id="newRecord" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.3 1.1 6.1L12 16.9 6.6 19.8l1.1-6.1L3.2 9.4l6.1-.8L12 3Z" fill="currentColor"/></svg>
+            New Best
+          </div>
+          <button class="btn btn-primary revive-btn" id="reviveBtn" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10-6.5-10-6.5Z" fill="currentColor"/></svg>
+            <span id="reviveLabel">Watch Video to Revive</span>
+          </button>
+          <p class="revive-note" id="reviveNote">Watch a rewarded video to clear the top planets and keep playing.</p>
+          <div class="btn-row">
+            <button class="btn btn-secondary" id="restartBtn" type="button">Play Again</button>
+            <button class="btn btn-ghost" id="homeBtn" type="button">Main Menu</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Galaxy discovery -->
+      <div class="overlay modal-overlay" id="discoveryOverlay" role="dialog" aria-modal="true" aria-labelledby="discoveryTitle" hidden>
+        <div class="modal modal-discovery">
+          <div class="modal-kicker">New Discovery</div>
+          <h2 id="discoveryTitle">Galaxy Born!</h2>
+          <div class="discovery-art">
+            <canvas id="discoveryCanvas" width="280" height="280" aria-hidden="true"></canvas>
+          </div>
+          <p>You merged the ultimate planet: the Galaxy.<br>Keep going—collide two Galaxies to trigger a supernova.</p>
+          <button class="btn btn-primary" id="discoveryBtn" type="button">Keep Exploring</button>
+        </div>
+      </div>
+
+      <!-- Ad loading -->
+      <div class="overlay wait-overlay" id="waitOverlay" hidden>
+        <div class="wait-box" role="status" aria-live="polite">
+          <div class="spinner" aria-hidden="true"></div>
+          <p id="waitText">Loading ad…</p>
+        </div>
+      </div>
+
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </main>
+  </div>
+
+  <noscript>
+    <div class="noscript">Please enable JavaScript to play Merge Planet.</div>
+  </noscript>
+</body>
+</html>

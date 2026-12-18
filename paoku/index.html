@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#11122a" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="description" content="灵墟疾行 —— 一款国风 3D 无尽跑酷 H5 游戏。踏碎古墟，奔向黎明。" />
+    <meta name="application-name" content="灵墟疾行" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+    <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+    <title>灵墟疾行 · 国风 3D 无尽跑酷</title>
+  </head>
+  <body>
+    <!-- 内联 SVG 图标库 -->
+    <svg width="0" height="0" style="position: absolute; overflow: hidden" aria-hidden="true" focusable="false">
+      <defs>
+        <symbol id="i-pause" viewBox="0 0 24 24">
+          <rect x="6.4" y="5" width="3.8" height="14" rx="1.5" fill="currentColor" />
+          <rect x="13.8" y="5" width="3.8" height="14" rx="1.5" fill="currentColor" />
+        </symbol>
+        <symbol id="i-play" viewBox="0 0 24 24">
+          <path d="M8 5.5c0-1.1 1.2-1.7 2-1.1l10 6.5c.8.5.8 1.7 0 2.2l-10 6.5c-.8.6-2 0-2-1.1V5.5Z" fill="currentColor" />
+        </symbol>
+        <symbol id="i-sound" viewBox="0 0 24 24">
+          <g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 9.6h3.4L12 5.8v12.4l-4.6-3.8H4z" fill="currentColor" stroke="none" />
+            <path d="M15.4 8.6a5 5 0 0 1 0 6.8" />
+            <path d="M18 6a8.6 8.6 0 0 1 0 12" />
+          </g>
+        </symbol>
+        <symbol id="i-mute" viewBox="0 0 24 24">
+          <g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 9.6h3.4L12 5.8v12.4l-4.6-3.8H4z" fill="currentColor" stroke="none" />
+            <path d="m15.8 9.2 5 5.6M20.8 9.2l-5 5.6" />
+          </g>
+        </symbol>
+        <symbol id="i-vibrate" viewBox="0 0 24 24">
+          <g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="8" y="4.5" width="8" height="15" rx="2.2" />
+            <path d="M10.6 17h2.8" />
+            <path d="M4.4 9.2v5.6M2 10.6v2.8M19.6 9.2v5.6M22 10.6v2.8" />
+          </g>
+        </symbol>
+        <symbol id="i-orb" viewBox="0 0 24 24">
+          <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="8.4" opacity="0.5" />
+            <path d="M12 5.2 17.2 12 12 18.8 6.8 12 12 5.2Z" fill="currentColor" stroke="none" />
+            <path d="M12 7.8 14.8 12 12 16.2 9.2 12 12 7.8Z" fill="#fff6dc" stroke="none" opacity="0.75" />
+          </g>
+        </symbol>
+        <symbol id="i-close" viewBox="0 0 24 24">
+          <path d="M6.2 6.2 17.8 17.8M17.8 6.2 6.2 17.8" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" />
+        </symbol>
+        <symbol id="i-home" viewBox="0 0 24 24">
+          <g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 11.4 12 4.6l8 6.8" />
+            <path d="M6.4 10v9h4.2v-5h2.8v5h4.2v-9" />
+          </g>
+        </symbol>
+        <symbol id="i-upgrades" viewBox="0 0 24 24">
+          <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3.2 5 9.2l7 6 7-6-7-6Z" />
+            <path d="m5 13.4 7 6 7-6" />
+            <path d="M12 7.4v3.6" />
+          </g>
+        </symbol>
+        <symbol id="i-help" viewBox="0 0 24 24">
+          <g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="8.6" />
+            <path d="M9.4 9.3a2.7 2.7 0 1 1 4.1 2.3c-.9.6-1.5 1.1-1.5 2.2" />
+            <circle cx="12" cy="16.9" r="1" fill="currentColor" stroke="none" />
+          </g>
+        </symbol>
+        <symbol id="i-arrow-left" viewBox="0 0 24 24">
+          <g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 12H5.6M11 5.6 4.6 12l6.4 6.4" />
+          </g>
+        </symbol>
+        <symbol id="i-arrow-right" viewBox="0 0 24 24">
+          <g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12h13.4M13 5.6 19.4 12 13 18.4" />
+          </g>
+        </symbol>
+        <symbol id="i-arrow-up" viewBox="0 0 24 24">
+          <g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 19V5.6M5.6 11 12 4.6l6.4 6.4" />
+          </g>
+        </symbol>
+        <symbol id="i-arrow-down" viewBox="0 0 24 24">
+          <g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 5v13.4M5.6 13 12 19.4l6.4-6.4" />
+          </g>
+        </symbol>
+        <symbol id="i-magnet" viewBox="0 0 24 24">
+          <g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5.5 4.5v8.2a6.5 6.5 0 0 0 13 0V4.5" />
+            <path d="M5.5 4.5h3.8v4.2H5.5zM14.7 4.5h3.8v4.2h-3.8z" fill="currentColor" stroke-width="1.6" />
+            <path d="M8.6 13.2a3.4 3.4 0 0 0 6.8 0" opacity="0.65" />
+          </g>
+        </symbol>
+        <symbol id="i-shield" viewBox="0 0 24 24">
+          <g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round">
+            <path d="M12 3.2 19 6v5.4c0 4.3-2.8 7.4-7 9.4-4.2-2-7-5.1-7-9.4V6l7-2.8Z" fill="currentColor" fill-opacity="0.16" />
+            <path d="M12 6.2 15.8 8v3.3c0 2.8-1.6 4.9-3.8 6.3-2.2-1.4-3.8-3.5-3.8-6.3V8L12 6.2Z" />
+            <path d="M12 9.3v5.2M9.6 12h4.8" opacity="0.85" />
+          </g>
+        </symbol>
+        <symbol id="i-double" viewBox="0 0 24 24">
+          <g fill="currentColor" stroke="none">
+            <path d="M8.2 3.4 2.4 12l5.8 8.6L14 12 8.2 3.4Zm0 4.1L11 12l-2.8 4.5L5.4 12l2.8-4.5Z" />
+            <path d="M16.4 6.8 11.8 13l4.6 6.9L21 13l-4.6-6.2Zm0 3.9 2 3.2-2 3-2-3 2-3.2Z" />
+          </g>
+        </symbol>
+        <symbol id="i-trophy" viewBox="0 0 24 24">
+          <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M7.4 4.5h9.2v4.8a4.6 4.6 0 0 1-9.2 0V4.5Z" fill="currentColor" fill-opacity="0.16" />
+            <path d="M7.4 6.2H4.6v1.4a3 3 0 0 0 3.1 3M16.6 6.2h2.8v1.4a3 3 0 0 1-3.1 3" />
+            <path d="M12 13.9v3.4M8.4 20h7.2M9.6 17.3h4.8v2.7H9.6z" />
+          </g>
+        </symbol>
+        <symbol id="i-spark" viewBox="0 0 24 24">
+          <path d="M12 2.8c.7 5.3 3.3 7.9 8.6 8.6-5.3.7-7.9 3.3-8.6 8.6-.7-5.3-3.3-7.9-8.6-8.6 5.3-.7 7.9-3.3 8.6-8.6Z" fill="currentColor" />
+        </symbol>
+        <symbol id="i-route" viewBox="0 0 24 24">
+          <g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 18.5c4.6 0 3.8-5.6 7.4-5.6 3.2 0 3-5.8 6.2-6.5" stroke-dasharray="1.5 3.4" />
+            <circle cx="5" cy="18.5" r="2.1" fill="currentColor" stroke="none" />
+            <path d="M18.5 3.2 21.6 6.4l-3.1 3.2-3.2-3.2 3.2-3.2Z" fill="currentColor" stroke="none" />
+          </g>
+        </symbol>
+        <symbol id="i-obs-low" viewBox="0 0 24 24">
+          <g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5h16" opacity="0.45" />
+            <path d="M6 19.5v-5.2h12v5.2" fill="currentColor" fill-opacity="0.16" />
+            <path d="M12 12.6V4.2M8.8 7.4 12 4.2l3.2 3.2" />
+          </g>
+        </symbol>
+        <symbol id="i-obs-gate" viewBox="0 0 24 24">
+          <g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 5h16v4.4H4z" fill="currentColor" fill-opacity="0.16" />
+            <path d="M12 9.4v10.4M8.8 16.6 12 19.8l3.2-3.2" />
+            <path d="M6 5V3.2M18 5V3.2" opacity="0.5" />
+          </g>
+        </symbol>
+        <symbol id="i-obs-pillar" viewBox="0 0 24 24">
+          <g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M8.6 4.2h6.8l1.2 2H7.4l1.2-2ZM8.2 6.2h7.6v12.6H8.2z" fill="currentColor" fill-opacity="0.16" />
+            <path d="M6.6 18.8h10.8M9.8 10.2h.01M14.2 10.2h.01" />
+            <path d="M4.4 11.2H2.2m0 0 1.4-1.4m-1.4 1.4 1.4 1.4M19.6 11.2h2.2m0 0-1.4-1.4m1.4 1.4-1.4 1.4" />
+          </g>
+        </symbol>
+      </defs>
+    </svg>
+
+    <div id="app" data-state="loading">
+      <canvas id="game-canvas" aria-label="灵墟疾行游戏画面"></canvas>
+      <div id="fx-vignette" aria-hidden="true"></div>
+      <div id="fx-flash" class="fx-flash" aria-hidden="true"></div>
+
+      <!-- ============ 加载页 ============ -->
+      <section id="screen-loading" aria-label="正在载入">
+        <div class="loader-logo">灵墟疾行</div>
+        <div class="loader-sub">云 海 古 殿 · 即 将 开 启</div>
+        <div class="loader-bar" aria-hidden="true"><i></i></div>
+        <div id="loader-error" class="loader-error" hidden></div>
+      </section>
+
+      <!-- ============ 首页 ============ -->
+      <section id="screen-home" aria-label="主界面">
+        <header class="home-top">
+          <div class="chapter-chip"><span class="dot" aria-hidden="true"></span>第一章 · 云海古殿</div>
+          <div class="home-tools">
+            <button id="btn-sound-home" class="icon-btn" type="button" aria-label="关闭音效" aria-pressed="true">
+              <svg class="ico" aria-hidden="true"><use href="#i-sound" /></svg>
+            </button>
+            <button id="btn-haptic-home" class="icon-btn" type="button" aria-label="关闭震动" aria-pressed="true">
+              <svg class="ico" aria-hidden="true"><use href="#i-vibrate" /></svg>
+            </button>
+          </div>
+        </header>
+
+        <main class="home-main">
+          <div class="hero">
+            <div class="eyebrow"><span class="line"></span>无尽跑酷 · 东方幻想<span class="line"></span></div>
+            <div class="logo-wrap">
+              <h1 class="logo" aria-label="灵墟疾行">
+                <span aria-hidden="true">灵</span><span aria-hidden="true">墟</span><span aria-hidden="true">疾</span><span aria-hidden="true">行</span>
+              </h1>
+              <div class="seal" aria-hidden="true"><span>逐</span><span>光</span></div>
+            </div>
+            <p class="tagline">踏碎古墟 · 奔向黎明</p>
+          </div>
+
+          <div class="spacer" aria-hidden="true"></div>
+
+          <div class="home-bottom">
+            <div class="home-stats" aria-label="最佳战绩">
+              <div class="stat">
+                <span class="stat-label">最高灵蕴</span>
+                <strong id="home-best">0</strong>
+              </div>
+              <div class="stat">
+                <span class="stat-label">最远疾行</span>
+                <strong><span id="home-distance">0</span><small> 米</small></strong>
+              </div>
+              <div class="stat">
+                <span class="stat-label">灵珠</span>
+                <strong><svg class="ico ico-inline" aria-hidden="true"><use href="#i-orb" /></svg><span id="home-coins">0</span></strong>
+              </div>
+            </div>
+
+            <div class="home-actions">
+              <button id="btn-start" class="btn btn-primary btn-hero" type="button">
+                <span class="btn-shine" aria-hidden="true"></span>
+                <svg class="ico" aria-hidden="true"><use href="#i-play" /></svg>
+                <span class="btn-text"><b>开始疾行</b><small>轻触启程 · 无尽远征</small></span>
+              </button>
+              <div class="home-secondary">
+                <button id="btn-upgrades" class="btn btn-glass" type="button">
+                  <svg class="ico" aria-hidden="true"><use href="#i-upgrades" /></svg>
+                  <span>灵器阁</span>
+                  <span id="upgrade-dot" class="badge-dot" aria-label="有可淬炼的灵器" hidden></span>
+                </button>
+                <button id="btn-help" class="btn btn-glass" type="button">
+                  <svg class="ico" aria-hidden="true"><use href="#i-help" /></svg>
+                  <span>玩法</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </main>
+
+        <footer class="home-foot">
+          <div class="hint-strip touch-only">
+            <span class="hint-item"><svg class="ico" aria-hidden="true"><use href="#i-arrow-left" /></svg><svg class="ico" aria-hidden="true"><use href="#i-arrow-right" /></svg>左右转向</span>
+            <span class="hint-sep" aria-hidden="true"></span>
+            <span class="hint-item"><svg class="ico" aria-hidden="true"><use href="#i-arrow-up" /></svg>上滑跳跃</span>
+            <span class="hint-sep" aria-hidden="true"></span>
+            <span class="hint-item"><svg class="ico" aria-hidden="true"><use href="#i-arrow-down" /></svg>下滑翻滚</span>
+          </div>
+          <div class="hint-strip desktop-only">
+            <span class="hint-item"><kbd>←</kbd><kbd>→</kbd> 转向</span>
+            <span class="hint-sep" aria-hidden="true"></span>
+            <span class="hint-item"><kbd>↑</kbd>/<kbd>空格</kbd> 跳跃</span>
+            <span class="hint-sep" aria-hidden="true"></span>
+            <span class="hint-item"><kbd>↓</kbd> 翻滚</span>
+          </div>
+          <div class="version">LINGXU RUN · 云海古殿 · v1.0</div>
+        </footer>
+      </section>
+
+      <!-- ============ 游戏 HUD ============ -->
+      <section id="hud" aria-label="游戏信息">
+        <div class="hud-top">
+          <div class="hud-left">
+            <button id="btn-pause" class="icon-btn" type="button" aria-label="暂停游戏">
+              <svg class="ico" aria-hidden="true"><use href="#i-pause" /></svg>
+            </button>
+          </div>
+          <div class="score-box">
+            <div class="score-label">灵蕴</div>
+            <div class="score-row">
+              <span id="hud-score">0</span>
+              <span id="hud-mult" class="mult-badge" hidden>×2</span>
+            </div>
+            <div class="hud-distance"><span id="hud-distance">0</span> 米</div>
+          </div>
+          <div class="hud-right">
+            <div class="coin-pill" aria-label="本局灵珠">
+              <svg class="ico" aria-hidden="true"><use href="#i-orb" /></svg>
+              <span id="hud-coins">0</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="powerup-stack" class="power-stack" aria-live="polite"></div>
+
+        <div id="hud-hint" class="hud-hint" aria-hidden="true">
+          <div class="hint-strip touch-only">
+            <span class="hint-item"><svg class="ico"><use href="#i-arrow-left" /></svg><svg class="ico"><use href="#i-arrow-right" /></svg>转向</span>
+            <span class="hint-item"><svg class="ico"><use href="#i-arrow-up" /></svg>跳跃</span>
+            <span class="hint-item"><svg class="ico"><use href="#i-arrow-down" /></svg>翻滚</span>
+          </div>
+          <div class="hint-strip desktop-only">
+            <span class="hint-item"><kbd>←</kbd><kbd>→</kbd> 转向</span>
+            <span class="hint-item"><kbd>↑</kbd>/<kbd>空格</kbd> 跳跃</span>
+            <span class="hint-item"><kbd>↓</kbd> 翻滚</span>
+          </div>
+        </div>
+
+        <div id="milestone-layer" class="milestone" aria-hidden="true">
+          <div class="ms-line" aria-hidden="true"></div>
+          <div class="ms-num"><span id="ms-num">500</span><small>米</small></div>
+          <div class="ms-label" id="ms-label">御风而行</div>
+          <div class="ms-line" aria-hidden="true"></div>
+        </div>
+      </section>
+
+      <!-- ============ 暂停弹窗 ============ -->
+      <div id="modal-pause" class="modal" role="dialog" aria-modal="true" aria-labelledby="pause-title" hidden>
+        <div class="modal-backdrop" data-action="resume"></div>
+        <div class="modal-panel modal-panel-pause">
+          <p class="kicker">云海暂歇</p>
+          <h2 id="pause-title">暂停</h2>
+          <p class="modal-quote">风停在檐角，古殿仍在等待。</p>
+          <div class="mini-stats">
+            <div><span>当前灵蕴</span><strong id="pause-score">0</strong></div>
+            <div><span>已行距离</span><strong><span id="pause-distance">0</span> 米</strong></div>
+          </div>
+          <div class="modal-actions">
+            <button id="btn-resume" class="btn btn-primary" type="button">
+              <svg class="ico" aria-hidden="true"><use href="#i-play" /></svg>继续疾行
+            </button>
+            <div class="row-2">
+              <button id="btn-restart" class="btn btn-glass" type="button">重新开始</button>
+              <button id="btn-pause-home" class="btn btn-glass" type="button">返回古殿</button>
+            </div>
+          </div>
+          <p class="pause-note" id="pause-note">本局灵珠将自动保留</p>
+          <div class="modal-tools">
+            <button id="btn-sound-pause" class="tool-btn" type="button" aria-pressed="true">
+              <svg class="ico" aria-hidden="true"><use href="#i-sound" /></svg><span>音效</span>
+            </button>
+            <button id="btn-haptic-pause" class="tool-btn" type="button" aria-pressed="true">
+              <svg class="ico" aria-hidden="true"><use href="#i-vibrate" /></svg><span>震动</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============ 结算弹窗 ============ -->
+      <div id="modal-gameover" class="modal" role="dialog" aria-modal="true" aria-labelledby="over-title" hidden>
+        <div class="modal-backdrop"></div>
+        <div class="modal-panel modal-panel-over">
+          <div id="over-record" class="new-record" hidden>
+            <svg class="ico" aria-hidden="true"><use href="#i-spark" /></svg>新纪录
+          </div>
+          <p class="kicker" id="over-kicker">旅程终章</p>
+          <h2 id="over-title">惜败古墟</h2>
+          <p class="modal-quote" id="over-quote">古殿的守卫拦下了去路，下一程再破纪录。</p>
+          <div class="score-display">
+            <span class="score-caption">本局灵蕴</span>
+            <strong id="over-score">0</strong>
+          </div>
+          <div class="result-grid">
+            <div>
+              <svg class="ico" aria-hidden="true"><use href="#i-route" /></svg>
+              <span>疾行距离</span>
+              <strong><span id="over-distance">0</span><small> 米</small></strong>
+            </div>
+            <div>
+              <svg class="ico" aria-hidden="true"><use href="#i-orb" /></svg>
+              <span>拾得灵珠</span>
+              <strong id="over-coins">0</strong>
+            </div>
+            <div>
+              <svg class="ico" aria-hidden="true"><use href="#i-trophy" /></svg>
+              <span>历史最高</span>
+              <strong id="over-best">0</strong>
+            </div>
+          </div>
+          <div class="modal-actions">
+            <button id="btn-again" class="btn btn-primary" type="button">
+              <svg class="ico" aria-hidden="true"><use href="#i-play" /></svg>再来一局
+            </button>
+            <button id="btn-home" class="btn btn-glass" type="button">
+              <svg class="ico" aria-hidden="true"><use href="#i-home" /></svg>返回古殿
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============ 灵器阁 ============ -->
+      <div id="sheet-upgrades" class="sheet" role="dialog" aria-modal="true" aria-labelledby="upgrades-title" hidden>
+        <div class="sheet-backdrop" data-close="upgrades"></div>
+        <div class="sheet-panel">
+          <div class="sheet-grab" aria-hidden="true"></div>
+          <header class="sheet-head">
+            <div class="sheet-title-wrap">
+              <p class="kicker">古殿秘藏</p>
+              <h2 id="upgrades-title">灵器阁</h2>
+            </div>
+            <div class="bank-pill" aria-label="当前灵珠">
+              <svg class="ico" aria-hidden="true"><use href="#i-orb" /></svg>
+              <span id="upgrade-bank">0</span>
+            </div>
+          </header>
+          <p class="sheet-desc">以灵珠淬炼三件灵器，让下一次疾行更远。加成永久生效。</p>
+          <div id="upgrade-list" class="upgrade-list"></div>
+          <button class="btn btn-glass sheet-close" type="button" data-close="upgrades">返回</button>
+        </div>
+      </div>
+
+      <!-- ============ 玩法说明 ============ -->
+      <div id="sheet-help" class="sheet" role="dialog" aria-modal="true" aria-labelledby="help-title" hidden>
+        <div class="sheet-backdrop" data-close="help"></div>
+        <div class="sheet-panel">
+          <div class="sheet-grab" aria-hidden="true"></div>
+          <header class="sheet-head">
+            <div class="sheet-title-wrap">
+              <p class="kicker">行者手札</p>
+              <h2 id="help-title">玩法说明</h2>
+            </div>
+          </header>
+          <p class="sheet-desc">带着灵玉穿过苏醒的古殿。速度会越来越快，每一步都要果断。</p>
+
+          <section class="help-section" aria-labelledby="help-control-title">
+            <h3 id="help-control-title">操作</h3>
+            <div class="control-grid">
+              <div class="control-tile">
+                <svg class="ico" aria-hidden="true"><use href="#i-arrow-left" /></svg>
+                <b>左滑</b><span>切至左侧车道</span>
+              </div>
+              <div class="control-tile">
+                <svg class="ico" aria-hidden="true"><use href="#i-arrow-right" /></svg>
+                <b>右滑</b><span>切至右侧车道</span>
+              </div>
+              <div class="control-tile">
+                <svg class="ico" aria-hidden="true"><use href="#i-arrow-up" /></svg>
+                <b>上滑</b><span>跃过镇石</span>
+              </div>
+              <div class="control-tile">
+                <svg class="ico" aria-hidden="true"><use href="#i-arrow-down" /></svg>
+                <b>下滑</b><span>翻滚穿过横梁</span>
+              </div>
+            </div>
+            <p class="help-sub">电脑端：<kbd>←</kbd> <kbd>→</kbd> 转向 · <kbd>↑</kbd>/<kbd>空格</kbd> 跳跃 · <kbd>↓</kbd> 翻滚 · <kbd>Esc</kbd>/<kbd>P</kbd> 暂停。空中下滑可急速落地并接翻滚。</p>
+          </section>
+
+          <section class="help-section" aria-labelledby="help-obstacle-title">
+            <h3 id="help-obstacle-title">障碍</h3>
+            <div class="guide-list">
+              <div class="guide-row">
+                <div class="guide-ico"><svg class="ico" aria-hidden="true"><use href="#i-obs-low" /></svg></div>
+                <div><b>镇石</b><span>低矮石墩，上滑跃过；弧线排列的灵珠正悬在跳跃轨迹上。</span></div>
+              </div>
+              <div class="guide-row">
+                <div class="guide-ico"><svg class="ico" aria-hidden="true"><use href="#i-obs-gate" /></svg></div>
+                <div><b>横梁</b><span>悬于半空的石梁，下滑翻滚穿过；横贯三道的巨梁也必须翻滚。</span></div>
+              </div>
+              <div class="guide-row">
+                <div class="guide-ico"><svg class="ico" aria-hidden="true"><use href="#i-obs-pillar" /></svg></div>
+                <div><b>灵柱</b><span>高大的镇殿石柱无法跃过，左右换道避开；连续出现时注意规划路线。</span></div>
+              </div>
+            </div>
+          </section>
+
+          <section class="help-section" aria-labelledby="help-power-title">
+            <h3 id="help-power-title">灵器与灵珠</h3>
+            <div class="power-guide">
+              <div class="power-card" style="--c: #62eadb">
+                <svg class="ico" aria-hidden="true"><use href="#i-magnet" /></svg>
+                <b>聚灵珠</b><span>自动吸取前后方灵珠</span>
+              </div>
+              <div class="power-card" style="--c: #ffd27a">
+                <svg class="ico" aria-hidden="true"><use href="#i-shield" /></svg>
+                <b>金钟罩</b><span>持续期间抵挡一次撞击</span>
+              </div>
+              <div class="power-card" style="--c: #ff9f6e">
+                <svg class="ico" aria-hidden="true"><use href="#i-double" /></svg>
+                <b>双倍符</b><span>疾行与灵珠得分翻倍</span>
+              </div>
+            </div>
+            <div class="help-tip">
+              <svg class="ico" aria-hidden="true"><use href="#i-spark" /></svg>
+              <span>每枚灵珠 +10 灵蕴，结算后自动存入灵器阁。每 500 米有里程碑，最高灵蕴与最远距离会自动保存在本机。</span>
+            </div>
+          </section>
+
+          <button class="btn btn-glass sheet-close" type="button" data-close="help">明白了，出发</button>
+        </div>
+      </div>
+
+      <!-- 全局轻提示 -->
+      <div id="toast-layer" class="toast-layer" aria-live="polite"></div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
